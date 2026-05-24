@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning Hub - Video & Design Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Interactive Space Particles -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Overlay SVG for dynamic glowing connection lines -->
+    <svg id="connector-svg" class="connector-svg"></svg>
+
+    <div class="app-container">
+        <!-- Optional Premium Header -->
+        <header class="main-header">
+            <h1>Creator Academy Hub</h1>
+            <p>Select a module to view the syllabus and skill path</p>
+        </header>
+
+        <!-- Node Diagram Grid -->
+        <main class="nodes-grid" id="nodes-grid">
+            
+            <!-- LEFT OUTER COLUMN (Col 1) -->
+            <div class="node-card col-1 row-1" id="node-photography" 
+                 data-title="Photography" 
+                 data-subtitle="Mastering the Lens & Composition" 
+                 data-desc="Photography is the bedrock of visual styling. This module covers everything from exposure theory to practical lighting rules so your raw frames are pixel-perfect before editing starts."
+                 data-topics="Exposure Triangle (ISO, Aperture, Shutter Speed),Manual Mode & Focus Control,Depth of Field (DoF) & Bokeh,Rule of Thirds & Golden Ratio,Natural & Artificial Lighting,Studio Lighting Setups,RAW Workflow & Shooting,Lenses & Focal Lengths Selection">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Photography</span>
+                </div>
+            </div>
+
+            <div class="node-card col-1 row-2" id="node-videography"
+                 data-title="Videography"
+                 data-subtitle="Cinematic Shooting & Camera Operation"
+                 data-desc="Learn how to capture smooth, intentional, and high-fidelity video footage. We cover camera settings, stabilization, motion theory, and the essential B-roll checklist."
+                 data-topics="Frame Rates (24p, 30p, 60p, 120p),Shutter Angle & 180-Degree Rule,Camera Movements (Pan, Tilt, Dolly, Crane),Gimbal & Handheld Stabilization,B-Roll Capture Techniques,High Dynamic Range (HDR) & Log (S-Log, C-Log),Audio Capture & Microphones,Camera Gear & Rigging guides">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Videography</span>
+                </div>
+            </div>
+
+            <div class="node-card col-1 row-3" id="node-long-editing"
+                 data-title="Long Format Editing"
+                 data-subtitle="YouTube Storytelling & Audience Retention"
+                 data-desc="Master editing long-form content. Focus on structural storytelling, pacing, hook design, keeping viewers engaged for 10+ minutes, and managing massive multi-camera projects."
+                 data-topics="Retention Graph Psychology,Hook Design (First 30 seconds),A-Roll & B-Roll Integration,Pacing, Speedramps & Timing,Multi-Camera Syncing,Subtle SFX Layering for Pacing,Lower Thirds & Call-to-Actions,Export Settings for YouTube 4K">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.5 12 3.5 12 3.5s-7.518 0-9.388.553a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.553 9.388.553 9.388.553s7.518 0 9.388-.553a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Long Format Editing<br>(YouTube)</span>
+                </div>
+            </div>
+
+
+            <!-- LEFT INNER COLUMN (Col 2) -->
+            <div class="node-card col-2 row-1" id="node-sound-effects"
+                 data-title="Sound Effects"
+                 data-subtitle="Audio Design, Foley & Mixing"
+                 data-desc="Audio represents 50% of the video experience. Deep-dive into Foley effects, environmental soundscaping, EQ control, audio cleanup, and dramatic sound mixing."
+                 data-topics="Foley Recording & Integration,Ambient Soundscapes,Sound Layering Techniques,Gain Staging & Leveling,EQ, Compression & Limiters,Audio Denoising & Repair,Directional & 3D Audio,Audio Transitions & Swooshes">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-8h-2v6h2V9h6V7h-6V5z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Sound Effects</span>
+                </div>
+            </div>
+
+            <div class="node-card col-2 row-2" id="node-color-grading"
+                 data-title="Colour Grading"
+                 data-subtitle="Color Correction & Mood Styling"
+                 data-desc="Take full control of the mood of your film. Learn the difference between color correction (accuracy) and grading (artistry), using waveforms, curves, and look-up tables (LUTs)."
+                 data-topics="Color Spaces (Rec.709, Rec.2020, Log),Waveforms, Vectorscopes & Parade,Primary Corrections (Exposure & Balance),Secondary Corrections (Skin Tones),Creative Grading & Look Matching,Masking & Tracking Color,LUT Creation & Calibration,Film Grain & Halation Effects">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm1 2.05c3.95.49 7 3.85 7 7.95 0 .73-.1 1.43-.28 2.1L13 8.3V4.05zM4 12c0-4.1 3.05-7.46 7-7.95v8.19L5.35 17.9A7.93 7.93 0 0 1 4 12zm8 8c-3.95-.49-7-3.85-7-7.95 0-.73.1-1.43.28-2.1L11 15.7v4.25zm1 0v-8.19l5.65-5.65c.65.98.9 2.15.9 3.84 0 4.1-3.05 7.46-7 7.95z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Colour Grading</span>
+                </div>
+            </div>
+
+            <div class="node-card col-2 row-3" id="node-short-editing"
+                 data-title="Short Format Editing"
+                 data-subtitle="Viral Reels & TikTok Optimization"
+                 data-desc="Optimize edits for extreme short-form retention. Design fast-paced cuts, visual micro-hooks, auto-animation dynamic text, and trending sound alignment."
+                 data-topics="1-Second Hook Strategy,Dynamic Captions & Subtitles,Fast-cut Pacing & Framing,Aspect Ratio Adaptation (9:16),Trending Audio Optimization,Looping Video Techniques,Overlay Graphics & Emojis,Mobile-First Sound Design">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 0-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Short Format Editing<br>(Instagram)</span>
+                </div>
+            </div>
+
+
+            <!-- CENTRAL GLOWING HUB (Col 3) -->
+            <div class="center-node-container col-3 row-2">
+                <div class="center-node-outer-glow"></div>
+                <div class="center-ring ring-1"></div>
+                <div class="center-ring ring-2"></div>
+                <div class="center-ring ring-3"></div>
+                <div class="center-hub" id="center-hub">
+                    <svg viewBox="0 0 64 64" fill="currentColor">
+                        <!-- Person Head -->
+                        <circle cx="32" cy="20" r="7" />
+                        <!-- Person Torso -->
+                        <path d="M32 30c-7.7 0-14 6.3-14 14v1h28v-1c0-7.7-6.3-14-14-14z" />
+                        <!-- Open Book -->
+                        <path d="M32 43c-2-2-7-4.5-14-4.5S6 41 6 43v8c0 0 6-2.5 12-2.5s11 2.5 14 4c3-1.5 8-4 14-4s12 2.5 12 2.5v-8c0-2-7-4.5-14-4.5s-12 2.5-14 4.5z" />
+                    </svg>
+                </div>
+            </div>
+
+
+            <!-- RIGHT INNER COLUMN (Col 4) -->
+            <div class="node-card col-4 row-1" id="node-premiere"
+                 data-title="Adobe Premiere Pro"
+                 data-subtitle="Professional Video Editing Suite"
+                 data-desc="Master the industry-standard software Premiere Pro. This covers advanced timeline workflows, project organization, keyboard shortcuts, shortcuts, and complex audio/video syncing."
+                 data-topics="Workspace & Panel Optimization,Three-Point Editing workflow,Audio Remix Tool,Essential Graphics Panel,Dynamic Link with After Effects,Proxies & High-Res workflows,Lumetri Color Panels,Exporting Presets & Render queues">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M6 7h4a3 3 0 0 1 0 6H8v4H6V7zm2 4h2a1 1 0 0 0 0-2H8v2z" fill="currentColor"/>
+                        <path d="M13 10h1.5v1.2c.3-.8.9-1.2 1.8-1.2h.7v1.8h-.8c-1 0-1.7.7-1.7 1.8v3.4H13V10z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Adobe Premiere Pro</span>
+                </div>
+            </div>
+
+            <div class="node-card col-4 row-2" id="node-after-effects"
+                 data-title="Adobe After Effects"
+                 data-subtitle="VFX, Compositing & Motion Design"
+                 data-desc="Bring your graphics to life. Understand keyframing, parenting, tracking, visual effects, rotoscoping, expression script automation, and full motion-design layouts."
+                 data-topics="Keyframes & Graph Editor,Masking & Rotoscoping (Roto Brush),3D Camera Tracking,Expressions (wiggle, loopIn),Particle Systems & Simulations,Compositing & Green Screen Keying,Text Animator Engines,Shape Layer Morphing">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9.5 7L6 17h1.8l.8-2.5h3.8l.8 2.5H15L11.5 7h-2zm-1.8 6l1.4-4.5 1.4 4.5H7.7z" fill="currentColor"/>
+                        <path d="M17.5 13.5c0-1.8-1.2-3.5-3-3.5s-3.2 1.8-3.2 3.8c0 2 1.4 3.7 3.5 3.7 1.4 0 2.4-.7 2.8-1.7l-1.5-.7c-.3.5-.7.9-1.3.9-.9 0-1.5-.6-1.5-1.5h6v-1zm-4.7-.8c0-.7.4-1.2 1.2-1.2s1.2.5 1.2 1.2h-2.4z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Adobe After Effects</span>
+                </div>
+            </div>
+
+            <div class="node-card col-4 row-3" id="node-growth-hacks"
+                 data-title="YT and IG Growth Hacks"
+                 data-subtitle="Algorithm Mechanics & Content Strategy"
+                 data-desc="High-quality edits mean nothing if no one watches. Understand Click-Through-Rate (CTR), Average View Duration (AVD), title formulas, dynamic thumbnails, and how to trigger viral distribution."
+                 data-topics="CTR & AVD Optimization,Thumbnail Design Psychology,Hook-to-Body Transition formulas,Community Tab Engagement,SEO & Keywords Strategy,Trend Jacking & Fast Response,Analytics Review & Deep-Dive,Cross-Platform Synergies">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">YT and IG Growth Hacks</span>
+                </div>
+            </div>
+
+
+            <!-- RIGHT OUTER COLUMN (Col 5) -->
+            <div class="node-card col-5 row-1" id="node-ai-tools"
+                 data-title="20+ AI Tools"
+                 data-subtitle="Next-Gen Workflow & Automation"
+                 data-desc="Leverage next-generation AI tools to complete 10-hour edits in 2 hours. Master script generation, AI sound correction, voiceovers, auto B-roll, and auto transcription."
+                 data-topics="AI Transcriptions & Subtitles,AI Voice Synthesis & Cloning,Enhance Speech (Adobe & Elevenlabs),Generative Video Fills,AI B-Roll Generation,Auto-Reframing for multi-aspects,AI Music Generation (Suno, Udio),ChatGPT/Midjourney Script & Asset workflow">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C8.8 12.1 8 10.6 8 9c0-2.2 1.8-4 4-4s4 1.8 4 4c0 1.6-.8 3.1-2.15 4.1z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">20+ AI Tools</span>
+                </div>
+            </div>
+
+            <div class="node-card col-5 row-2" id="node-video-design"
+                 data-title="Video Design & Packaging"
+                 data-subtitle="Brand Overlays & Presentation"
+                 data-desc="Learn how to style, package, and present your videos using bespoke lower thirds, overlays, typography styleguides, transition wipes, and brand identity packs."
+                 data-topics="Typography Pairings & Hierarchies,Color Palette Branding,Bespoke Lower Thirds,Transition Wipes Design,Intros & Outros Packaging,Overlay Assets & Matte files,Lottie & Web Animation integration,Asset Libraries Management">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Video Design and Packaging</span>
+                </div>
+            </div>
+
+            <div class="node-card col-5 row-3" id="node-breakdown"
+                 data-title="Video Breakdown & Feedback"
+                 data-subtitle="Interactive Reviews & Skill Deconstruction"
+                 data-desc="Accelerate your progress through deep analysis. Learn how to critique professional work and participate in active peer feedback sessions for direct editing growth."
+                 data-topics="Viral Video Deconstruction,Pacing & Cut analysis,Colorist Scope analysis,Audio Level Checklists,Peer Review Workflows,Constructive Critique models,Portfolio Presentation,Iteration & Version control">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Video breakdown, analysis and feedback</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Popup Structure -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-window">
+            <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            <div class="modal-header-section">
+                <div class="modal-icon-container" id="modal-icon-container">
+                    <!-- Dynamic Icon -->
+                </div>
+                <div class="modal-title-group">
+                    <h2 id="modal-title">Module Title</h2>
+                    <div class="modal-subtitle" id="modal-subtitle">Module Subtitle</div>
+                </div>
+            </div>
+            <div class="modal-body-section">
+                <p class="modal-description" id="modal-description">Detailed description goes here...</p>
+                <div class="modal-syllabus-title">Syllabus & Core Skills</div>
+                <ul class="modal-topics-list" id="modal-topics-list">
+                    <!-- Dynamic bullet points -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
