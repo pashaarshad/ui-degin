@@ -223,9 +223,51 @@ document.addEventListener('DOMContentLoaded', () => {
         svg.appendChild(path);
     }
 
-    // Run layout line updates
-    setTimeout(drawConnectionLines, 200); // Small initial lag to allow grid rendering
-    window.addEventListener('resize', drawConnectionLines);
+    // ----------------------------------------------------
+    // Auto-Scaling Grid Layout
+    // ----------------------------------------------------
+    const grid = document.getElementById('nodes-grid');
+    const wrapper = document.querySelector('.grid-wrapper');
+    const baseWidth = 1260; // Base width matching style.css
+    const baseHeight = 380; // Base height matching style.css
+
+    function adjustScale() {
+        if (window.innerWidth >= DESKTOP_MIN_WIDTH) {
+            const header = document.querySelector('.main-header');
+            const headerHeight = header ? header.offsetHeight : 0;
+            
+            // Allow breathing room of 60px padding
+            const availableWidth = window.innerWidth - 60;
+            const availableHeight = window.innerHeight - headerHeight - 60;
+
+            const scaleX = availableWidth / baseWidth;
+            const scaleY = availableHeight / baseHeight;
+            const scale = Math.min(scaleX, scaleY, 1); // Fit within bounds, no upscaling
+
+            grid.style.transform = `scale(${scale})`;
+            grid.style.transformOrigin = 'center center';
+
+            // Shrink the wrapper box to prevent empty spaces and center the layout
+            wrapper.style.width = `${baseWidth * scale}px`;
+            wrapper.style.height = `${baseHeight * scale}px`;
+        } else {
+            // Reset for tablets and mobile devices
+            grid.style.transform = '';
+            grid.style.transformOrigin = '';
+            wrapper.style.width = '';
+            wrapper.style.height = '';
+        }
+    }
+
+    function handleResize() {
+        adjustScale();
+        drawConnectionLines();
+    }
+
+    // Run layout line updates and scaling
+    adjustScale();
+    setTimeout(handleResize, 150); // Initial delay to ensure correct render widths
+    window.addEventListener('resize', handleResize);
 
     // ----------------------------------------------------
     // Interactivity: Hover Highlights
